@@ -1,3 +1,4 @@
 pub mod complete;
-
-pub use complete::chat_complete;
+pub mod semaphore;
+pub mod stream;
+pub mod structured;

@@ -31,7 +31,7 @@ pub async fn chat_complete(
     let request = CreateChatCompletionRequestArgs::default()
         .model(model)
         .messages(messages)
-        .max_tokens(2048u32)
+        .max_tokens(crate::constant::MAX_TOKENS)
         .build()?;
     let response = client.chat().create(request).await?;
 

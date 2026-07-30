@@ -1,10 +1,7 @@
+use ai_agent::llm::structured::chat_complete_structured;
 use anyhow::Ok;
 use tracing::Level;
 use tracing_subscriber::FmtSubscriber;
-
-use crate::llm::chat_complete;
-
-mod llm;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -15,13 +12,12 @@ async fn main() -> anyhow::Result<()> {
         .finish();
     tracing::subscriber::set_global_default(subscriber)?;
 
-    let content = chat_complete(
-        "glm-5.2",
+    let plan = chat_complete_structured(
         Some("你是一个全能助手"),
-        "1988年中国国内足球冠军是谁？",
+        "我要去看美加墨世界杯，如何安排？",
     )
     .await?;
-    println!("Response: {content}");
+    println!("Response: {plan:#?}");
 
     Ok(())
 }
