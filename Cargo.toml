@@ -11,6 +11,10 @@ path = "bin/gaia.rs"
 name = "stream_chat"
 path = "examples/stream_chat.rs"
 
+[[example]]
+name = "tool_call_complete"
+path = "examples/tool_call_complete.rs"
+
 [dependencies]
 anyhow = "1.0.103"
 async-openai = { version = "0.41.1", features = ["chat-completion", "responses"] }

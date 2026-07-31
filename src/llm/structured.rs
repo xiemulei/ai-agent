@@ -1,4 +1,4 @@
-use crate::constant::MODEL_DOUBAO_SEED_2_1_TURBO;
+use crate::constant::DOUBAO_SEED_2_1_TURBO;
 use crate::models::action_plan::ActionPlan;
 use anyhow::Ok;
 use async_openai::types::chat::{
@@ -42,7 +42,7 @@ pub async fn chat_complete_structured(
     };
 
     let request = CreateChatCompletionRequestArgs::default()
-        .model(MODEL_DOUBAO_SEED_2_1_TURBO)
+        .model(DOUBAO_SEED_2_1_TURBO)
         .messages(messages)
         .response_format(format_setting)
         .max_tokens(crate::constant::MAX_TOKENS)
