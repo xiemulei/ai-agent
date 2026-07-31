@@ -1,4 +1,5 @@
 use crate::tools::calculator::execute::{CalculatorArgs, calculator};
+use crate::tools::web_search::execute::{WebSearchArgs, web_search};
 use async_openai::types::chat::{
     ChatCompletionMessageToolCalls, ChatCompletionRequestAssistantMessageArgs,
     ChatCompletionRequestSystemMessageArgs, ChatCompletionRequestToolMessageArgs,
@@ -75,6 +76,31 @@ pub async fn chat_complete(
                             Err(error) => error,
                         };
                         tracing::info!("Calculator result: {tool_result}");
+                        messages.push(
+                            ChatCompletionRequestToolMessageArgs::default()
+                                .tool_call_id(function_call.id.clone())
+                                .content(tool_result)
+                                .build()?
+                                .into(),
+                        )
+                    } else if function_name == "web_search" {
+                        let args: WebSearchArgs = serde_json::from_str(&arguments)?;
+                        let result = web_search(args).await;
+                        let tool_result = match result {
+                            Ok(search_result) => serde_json::to_string(&search_result)?,
+                            Err(error) => error.to_string(),
+                        };
+                        tracing::info!("WebSearch result: {tool_result}");
+                        messages.push(
+                            ChatCompletionRequestToolMessageArgs::default()
+                                .tool_call_id(function_call.id.clone())
+                                .content(tool_result)
+                                .build()?
+                                .into(),
+                        )
+                    } else {
+                        let tool_result = format!("Unknown tool: {function_name}");
+                        tracing::warn!("{tool_result}");
                         messages.push(
                             ChatCompletionRequestToolMessageArgs::default()
                                 .tool_call_id(function_call.id.clone())
