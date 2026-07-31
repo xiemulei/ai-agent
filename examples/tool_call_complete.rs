@@ -1,5 +1,6 @@
 use ai_agent::constant::DOUBAO_SEED_2_1_TURBO;
-use ai_agent::{llm::complete::chat_complete, tools::tools};
+use ai_agent::llm::complete::chat_complete;
+use ai_agent::tools::build_toolbox;
 use anyhow::Ok;
 use tracing::Level;
 use tracing_subscriber::FmtSubscriber;
@@ -13,7 +14,7 @@ async fn main() -> anyhow::Result<()> {
         .finish();
     tracing::subscriber::set_global_default(subscriber)?;
 
-    let tools = tools();
+    let toolbox = build_toolbox();
 
     let result = chat_complete(
         DOUBAO_SEED_2_1_TURBO,
@@ -24,7 +25,7 @@ async fn main() -> anyhow::Result<()> {
 你的训练数据有截止日期，可能已经过时，请始终优先信任工具返回的内容。"#,
         ),
         "2026世界杯决赛的比分是？",
-        tools.clone(),
+        &toolbox,
     )
     .await?;
 
