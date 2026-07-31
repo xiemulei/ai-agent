@@ -12,11 +12,9 @@ async fn main() -> anyhow::Result<()> {
         .finish();
     tracing::subscriber::set_global_default(subscriber)?;
 
-    let plan = chat_complete_structured(
-        Some("你是一个全能助手"),
-        "我要去看美加墨世界杯，如何安排？",
-    )
-    .await?;
+    let plan =
+        chat_complete_structured(Some("你是一个全能助手"), "我要去看美加墨世界杯，如何安排？")
+            .await?;
     println!("Response: {plan:#?}");
 
     Ok(())
