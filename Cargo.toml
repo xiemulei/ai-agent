@@ -3,10 +3,6 @@ name = "ai-agent"
 version = "0.1.0"
 edition = "2024"
 
-[[bin]]
-name = "gaia"
-path = "bin/gaia.rs"
-
 [[example]]
 name = "stream_chat"
 path = "examples/stream_chat.rs"
@@ -25,9 +21,11 @@ async-openai = { version = "0.41.1", features = ["chat-completion", "responses"]
 async-stream = "0.3.6"
 async-trait = "0.1.91"
 backon = "1.6.0"
+chrono = "0.4.45"
 dotenvy = "0.15.7"
 futures = "0.3.33"
 reqwest = { version = "0.13.4", features = ["json"] }
+rmcp = { version = "3.0.1", features = ["client", "server", "macros", "transport-child-process", "transport-io"] }
 schemars = "1.2.1"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
