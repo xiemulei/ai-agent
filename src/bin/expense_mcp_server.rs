@@ -87,8 +87,7 @@ impl ExpenseServer {
             // 这样以后部署到别的地方也不用改代码
             base_url: std::env::var("EXPENSE_API_URL")
                 .unwrap_or_else(|_| "http://localhost:8000".to_string()),
-            api_key: std::env::var("EXPENSE_API_KEY")
-                .unwrap_or_else(|_| "apikey123".to_string()),
+            api_key: std::env::var("EXPENSE_API_KEY").unwrap_or_else(|_| "apikey123".to_string()),
         }
     }
 

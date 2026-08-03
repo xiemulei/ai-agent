@@ -1,3 +1,4 @@
+use crate::agent::ExecutionContext;
 use crate::tools::calculator::execute::{CalculatorArgs, calculator};
 use crate::tools::tool::Tool;
 use schemars::schema_for;
@@ -20,7 +21,11 @@ impl Tool for CalculatorTool {
             .expect("Failed to serialize CalculatorArgs schema")
     }
 
-    async fn execute(&self, args_json: &str) -> anyhow::Result<String> {
+    async fn execute(
+        &self,
+        args_json: &str,
+        _context: &ExecutionContext,
+    ) -> anyhow::Result<String> {
         let args = serde_json::from_str::<CalculatorArgs>(args_json)?;
         let result = calculator(&args.operator, args.first_number, args.second_number);
         match result {

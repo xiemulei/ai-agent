@@ -1,3 +1,4 @@
+use crate::agent::ExecutionContext;
 use crate::tools::mcp::client::McpClient;
 use crate::tools::tool::Tool;
 use serde_json::Value;
@@ -45,7 +46,11 @@ impl Tool for McpTool {
         self.parameters.clone()
     }
 
-    async fn execute(&self, args_json: &str) -> anyhow::Result<String> {
+    async fn execute(
+        &self,
+        args_json: &str,
+        _context: &ExecutionContext,
+    ) -> anyhow::Result<String> {
         let args: Value = serde_json::from_str(args_json)?;
         self.client.call_tool(&self.name, args).await
     }

@@ -1,3 +1,4 @@
+use crate::agent::ExecutionContext;
 use crate::tools::tool::Tool;
 use crate::tools::web_search::execute::{WebSearchArgs, web_search};
 use schemars::schema_for;
@@ -20,7 +21,11 @@ impl Tool for WebSearchTool {
             .expect("Failed to serialize WebSearchArgs schema")
     }
 
-    async fn execute(&self, args_json: &str) -> anyhow::Result<String> {
+    async fn execute(
+        &self,
+        args_json: &str,
+        _context: &ExecutionContext,
+    ) -> anyhow::Result<String> {
         let args = serde_json::from_str::<WebSearchArgs>(args_json)?;
         match web_search(args).await {
             Ok(output) => Ok(serde_json::to_string(&output)?),

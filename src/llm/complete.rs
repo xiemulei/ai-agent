@@ -1,3 +1,4 @@
+use crate::agent::ExecutionContext;
 use crate::tools::ToolBox;
 use async_openai::types::chat::{
     ChatCompletionMessageToolCalls, ChatCompletionRequestAssistantMessageArgs,
@@ -65,6 +66,7 @@ pub async fn chat_complete(
             .ok_or_else(|| anyhow::anyhow!("No content in response"))?
             .message;
 
+        let context = ExecutionContext::new();
         // 判断LLM返回的消息中是否包含工具调用请求，如果包含，处理工具调用
         if let Some(tool_calls) = message.tool_calls {
             messages.push(
@@ -82,7 +84,7 @@ pub async fn chat_complete(
                     tracing::info!("Tool call: {function_name}({arguments})");
 
                     let tool_result = match toolbox.get(function_name) {
-                        Some(tool) => match tool.execute(arguments).await {
+                        Some(tool) => match tool.execute(arguments, &context).await {
                             Ok(result) => {
                                 tracing::info!("Tool result: {result}");
                                 result
