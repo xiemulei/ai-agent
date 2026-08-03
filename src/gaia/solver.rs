@@ -1,9 +1,12 @@
+use crate::agent::Agent;
 use crate::gaia::models::GaiaOutput;
+use crate::tools::ToolBox;
 use async_openai::types::chat::{
     ChatCompletionRequestSystemMessageArgs, ChatCompletionRequestUserMessageArgs,
     CreateChatCompletionRequestArgs, FinishReason, ResponseFormat, ResponseFormatJsonSchema,
 };
 use backon::{ExponentialBuilder, Retryable};
+use std::sync::Arc;
 
 pub const GAIA_PROMPT: &str = r#"You are a general AI assistant. I will ask you a question.
 First, determine if you can solve this problem with your current capabilities and set "is_solvable" accordingly.
@@ -76,4 +79,15 @@ async fn solve_problem(model: &str, system: &str, prompt: &str) -> anyhow::Resul
     let output: GaiaOutput = serde_json::from_str(&content)?;
 
     Ok(output)
+}
+
+pub async fn solve_problem_with_tools(
+    model: &str,
+    system: &str,
+    prompt: &str,
+    tool_box: Arc<ToolBox>,
+) -> anyhow::Result<GaiaOutput> {
+    let agent = Agent::new(model, Some(system), tool_box);
+    let result = agent.run_structured::<GaiaOutput>(prompt).await?;
+    Ok(result.output)
 }

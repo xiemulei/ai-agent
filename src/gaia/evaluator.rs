@@ -1,9 +1,13 @@
-use crate::gaia::models::{GaiaEvalResult, GaiaRow};
-use crate::gaia::solver::{GAIA_PROMPT, solve_problem_with_retry};
+use crate::gaia::models::{GaiaEvalResult, GaiaOutput, GaiaRow};
+use crate::gaia::solver::{GAIA_PROMPT, solve_problem_with_retry, solve_problem_with_tools};
+use crate::tools::ToolBox;
+use std::sync::Arc;
 
-pub async fn evaluate_gaia_single(problem: GaiaRow, model: &str) -> GaiaEvalResult {
-    let result = solve_problem_with_retry(model, GAIA_PROMPT, &problem.question).await;
-
+fn to_eval_result(
+    problem: GaiaRow,
+    model: &str,
+    result: anyhow::Result<GaiaOutput>,
+) -> GaiaEvalResult {
     match result {
         Ok(output) => GaiaEvalResult {
             task_id: problem.task_id,
@@ -26,6 +30,20 @@ pub async fn evaluate_gaia_single(problem: GaiaRow, model: &str) -> GaiaEvalResu
             error: Some(err.to_string()),
         },
     }
+}
+
+pub async fn evaluate_gaia_single(problem: GaiaRow, model: &str) -> GaiaEvalResult {
+    let result = solve_problem_with_retry(model, GAIA_PROMPT, &problem.question).await;
+    to_eval_result(problem, model, result)
+}
+
+pub async fn evaluate_gaia_single_with_tools(
+    problem: GaiaRow,
+    model: &str,
+    toolbox: Arc<ToolBox>,
+) -> GaiaEvalResult {
+    let result = solve_problem_with_tools(model, GAIA_PROMPT, &problem.question, toolbox).await;
+    to_eval_result(problem, model, result)
 }
 
 fn is_correct(prediction: &str, answer: &str) -> bool {

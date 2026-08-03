@@ -244,7 +244,7 @@ impl ExpenseServer {
 
         let result = self
             .http
-            .get(format!("{}/expenses/summary", self.base_url))
+            .get(format!("{}/expenses/analytics/summary", self.base_url))
             .header("x-api-key", &self.api_key)
             .query(&query)
             .send()
