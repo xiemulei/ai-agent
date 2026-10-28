@@ -1,4 +1,5 @@
-use ai_agent::{agent::Agent, constant::DOUBAO_SEED_2_1_TURBO, tools::build_toolbox};
+use ai_agent::constant::DEEPSEEK_V41_FLASH;
+use ai_agent::{agent::Agent, tools::build_toolbox};
 use chrono::Local;
 use std::sync::Arc;
 use tracing::Level;
@@ -36,7 +37,7 @@ async fn main() -> anyhow::Result<()> {
         current_time
     );
 
-    let agent = Agent::new(DOUBAO_SEED_2_1_TURBO, Some(&instructions), toolbox).with_max_steps(8);
+    let agent = Agent::new(DEEPSEEK_V41_FLASH, Some(&instructions), toolbox).with_max_steps(8);
 
     println!("\n=== Agent::run 测试 ===");
     let result = agent

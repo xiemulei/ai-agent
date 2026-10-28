@@ -1,4 +1,4 @@
-use ai_agent::constant::DOUBAO_SEED_2_1_TURBO;
+use ai_agent::constant::DEEPSEEK_V41_FLASH;
 use ai_agent::llm::complete::chat_complete;
 use ai_agent::tools::build_toolbox;
 use anyhow::Ok;
@@ -17,7 +17,7 @@ async fn main() -> anyhow::Result<()> {
     let toolbox = build_toolbox().await?;
 
     let result = chat_complete(
-        DOUBAO_SEED_2_1_TURBO,
+        DEEPSEEK_V41_FLASH,
         Some(
             r#"你是一个全能的助手。今天的日期是2026年7月31日。
 你可以使用工具来搜索最新信息。

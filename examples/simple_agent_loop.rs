@@ -1,4 +1,4 @@
-use ai_agent::constant::DOUBAO_SEED_2_1_TURBO;
+use ai_agent::constant::DEEPSEEK_V41_FLASH;
 use ai_agent::llm::complete::chat_complete;
 use ai_agent::tools::build_toolbox;
 use chrono::Local;
@@ -67,7 +67,7 @@ async fn main() -> anyhow::Result<()> {
     // 测试 1：需要实时信息（触发 web_search）
     println!("\n=== 测试 0：Agent loop 测试 ===");
     let result = chat_complete(
-        DOUBAO_SEED_2_1_TURBO,
+        DEEPSEEK_V41_FLASH,
         Some(&system_prompt),
         r"我想买一台 Mac Mini M4。
         请帮我做一个购买分析：

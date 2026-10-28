@@ -1,4 +1,4 @@
-use ai_agent::llm::semaphore::get_semaphore;
+use ai_agent::{constant::DEEPSEEK_V41_FLASH, llm::semaphore::get_semaphore};
 use ai_agent::llm::stream::chat_stream_with_retry;
 use tokio::task::JoinSet;
 use tracing::{Instrument, Level};
@@ -34,7 +34,7 @@ async fn main() -> anyhow::Result<()> {
                 tracing::info!(?prompt);
                 let permit = get_semaphore().acquire().await?;
                 let output =
-                    chat_stream_with_retry("glm-5.2", Some("你是一个全能助手"), prompt).await?;
+                    chat_stream_with_retry(DEEPSEEK_V41_FLASH, Some("你是一个全能助手"), prompt).await?;
                 drop(permit);
                 Ok::<_, anyhow::Error>((prompt, output))
             }
